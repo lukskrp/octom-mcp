@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.skarptech/octom-mcp",
+  "description": "Official MCP bridge and AgentSkills package for OCTOM-AI v2.0 — deterministic one-to-many GUI automation across Windows 11 and Linux fleets with hardware-adaptive timing, 4-tier verification, and self-healing trajectories.",
+  "version": "2.0.0",
+  "repository": {
+    "url": "https://github.com/lukskrp/octom-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://skarptech.org/download",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "octom-mcp",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "OCTOM_API_BASE",
+          "description": "Local OCTOM-AI control API base URL (default: http://127.0.0.1:9004).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "OCTOM_API_TOKEN",
+          "description": "Per-user Bearer token for localhost:9004 (auto-discovered from AppData / ~/.local/share if omitted).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

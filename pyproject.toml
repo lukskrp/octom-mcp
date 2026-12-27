@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "octom-mcp"
+version = "2.0.0"
+description = "Official MCP stdio server and AgentSkills (SKILL.md) package for OCTOM-AI v2.0 — deterministic 1-to-200 GUI fleet automation for AI orchestrator agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Lucas Skarp", email = "support@skarptech.org" },
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "octom-ai",
+  "gui-automation",
+  "computer-use",
+  "ai-agents",
+  "fleet-orchestration",
+  "rpa",
+  "agentskills",
+  "windows",
+  "linux",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = [
+  "mcp>=1,<2",
+  "pillow",
+]
+
+[project.urls]
+Homepage = "https://skarptech.org"
+Download = "https://skarptech.org/download"
+Documentation = "https://skarptech.org/research/octom-ai"
+"Research Paper (DOI)" = "https://doi.org/10.5281/zenodo.25688657"
+Repository = "https://github.com/lukskrp/octom-mcp"
+"Client Repository" = "https://github.com/lukskrp/OCTOM-Client"
+
+[project.scripts]
+octom-mcp = "octom_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["octom_mcp*"]

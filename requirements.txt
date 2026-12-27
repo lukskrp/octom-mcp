@@ -1,0 +1,4 @@
+# OCTOM-AI MCP bridge dependencies (sidecar runs under the agent harness).
+# mcp v1 API (FastMCP); v2 renamed it — pin until migrated deliberately.
+mcp>=1,<2
+pillow
