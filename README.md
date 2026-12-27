@@ -38,22 +38,22 @@ octom-ai serve --headless
 
 OCTOM-AI exposes its authenticated local control API on `http://127.0.0.1:9004` and writes a per-user Bearer token automatically (`%APPDATA%\SkarpTech\OCTOM-AI\octom-agent\api_token` on Windows or `~/.local/share/SkarpTech/OCTOM-AI/octom-agent/api_token` on Linux), which `octom-mcp` discovers automatically.
 
-### 2. Install `octom-mcp`
+### 2. Install `octom-mcp` (Zero-Clone PyPI / `uvx`)
 
 ```bash
-# Install directly from GitHub (Python 3.11+)
-pip install git+https://github.com/lukskrp/octom-mcp.git
+# Run directly with uvx (no clone, no manual file paths):
+uvx octom-mcp
 
-# Or run directly without cloning via uvx
-uvx --from git+https://github.com/lukskrp/octom-mcp.git octom-mcp
+# Or install globally / into a venv with pip:
+pip install octom-mcp
+
+# Optional — install the bundled SKILL.md + references into any agent skills dir:
+octom-mcp --install-skill ~/.hermes/skills/octom-ai
 ```
 
-Or clone locally:
+Or install directly from GitHub:
 ```bash
-git clone https://github.com/lukskrp/octom-mcp.git
-cd octom-mcp
-pip install -r requirements.txt
-python server.py --api-base http://127.0.0.1:9004
+pip install git+https://github.com/lukskrp/octom-mcp.git
 ```
 
 ### 3. Connect Your Orchestrator Agent
@@ -63,8 +63,8 @@ python server.py --api-base http://127.0.0.1:9004
 {
   "mcpServers": {
     "octom-ai": {
-      "command": "octom-mcp",
-      "args": ["--api-base", "http://127.0.0.1:9004"]
+      "command": "uvx",
+      "args": ["octom-mcp", "--api-base", "http://127.0.0.1:9004"]
     }
   }
 }

@@ -524,7 +524,35 @@ def main() -> None:
     ap.add_argument("--state-dir", default="./agent_state")
     ap.add_argument("--specs-dir", default="./client_specs")
     ap.add_argument("--api-base", default=os.environ.get("OCTOM_API_BASE", "http://127.0.0.1:9004"))
+    ap.add_argument(
+        "--print-skill",
+        action="store_true",
+        help="Print the bundled OCTOM-AI AgentSkill (SKILL.md) to stdout and exit.",
+    )
+    ap.add_argument(
+        "--install-skill",
+        metavar="DIR",
+        default="",
+        help="Copy the bundled SKILL.md and references/ into DIR (e.g. ~/.hermes/skills/octom-ai) and exit.",
+    )
     args = ap.parse_args()
+
+    skill_root = Path(__file__).resolve().parent / "skill_data"
+    if args.print_skill:
+        print((skill_root / "SKILL.md").read_text(encoding="utf-8"))
+        return
+    if args.install_skill:
+        import shutil
+        dest = Path(args.install_skill).expanduser().resolve()
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(skill_root / "SKILL.md", dest / "SKILL.md")
+        refs_src = skill_root / "references"
+        refs_dst = dest / "references"
+        if refs_src.is_dir():
+            shutil.copytree(refs_src, refs_dst, dirs_exist_ok=True)
+        print(f"Installed OCTOM-AI SKILL.md and references to {dest}")
+        return
+
     STATE = Path(args.state_dir)
     SPECS_DIR = Path(args.specs_dir)
     API_BASE = args.api_base.rstrip("/")

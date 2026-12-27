@@ -1,0 +1,9 @@
+include LICENSE
+include README.md
+include SKILL.md
+include server.json
+include requirements.txt
+recursive-include skills *.md
+recursive-include tests *.py
+recursive-include octom_mcp/skill_data *.md
+global-exclude __pycache__ *.py[cod]

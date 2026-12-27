@@ -81,6 +81,13 @@ class TestNewTools(unittest.TestCase):
     def test_root_server_entrypoint_exposes_main(self) -> None:
         self.assertTrue(callable(root_server.main))
 
+    def test_bundled_wheel_skill_data_matches_repo_skill(self) -> None:
+        repo_skill = (MCP_DIR / "skills" / "octom-ai" / "SKILL.md").read_text(encoding="utf-8")
+        wheel_skill = (MCP_DIR / "octom_mcp" / "skill_data" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertEqual(repo_skill, wheel_skill)
+        for ref in ("sequence-schema.md", "orchestrator-setup.md", "intervention-playbook.md"):
+            self.assertTrue((MCP_DIR / "octom_mcp" / "skill_data" / "references" / ref).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
